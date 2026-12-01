@@ -1,0 +1,57 @@
+{
+  "revision": 23,
+  "direct_han": 335,
+  "model_content_types": 6763,
+  "capture_count": 10,
+  "essay": {
+    "title": "一张会响的地图",
+    "body_han": 1000,
+    "body_sha256": "8c83b92bc8a4959128c64bd48d3b86f144eda89c4bfac8daac4335d5f6f1a9bc",
+    "paragraphs": 8,
+    "seed": 20261201,
+    "inferred_types": 176,
+    "pages": [
+      {
+        "file": "page-01.png",
+        "rows": 18,
+        "body_han": 499,
+        "shot": "round8-writing",
+        "top_rule_deg": 1.39
+      },
+      {
+        "file": "page-02.png",
+        "rows": 17,
+        "body_han": 501,
+        "shot": "review-page2",
+        "top_rule_deg": 3.27
+      }
+    ]
+  },
+  "early_inference": {
+    "letters": "桥边方有信号",
+    "held_instances": 18,
+    "before": 3.7605974479769984,
+    "after": 2.3089484824638276
+  },
+  "expressions": {
+    "held_intervals": 48,
+    "gap_before": 4.1875,
+    "gap_after": 3.041666666666667,
+    "width_before": 6.5,
+    "width_after": 6.833333333333334
+  },
+  "reversed_probability": {
+    "held_separators": 3,
+    "between_before": 16.333333333333332,
+    "between_after": 6.333333333333333,
+    "width_before": 3.6666666666666665,
+    "width_after": 14.666666666666666
+  },
+  "pending": {
+    "text": "朋友坐在窗边看书，我抬头看了看时间。",
+    "seed": 2026113014,
+    "page_sha256": "735866075c6ff511d667df81a0921e91ae77466e827a3c211b409fc7815d8d5a",
+    "preview_sha256": "0c6391a7bb258a1844cbe8d98a8bc0a2977bb79745fe2533a5e6133e919b5705",
+    "status": "awaiting_handwritten_repetitions"
+  }
+}

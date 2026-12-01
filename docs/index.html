@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="个人中文笔迹实验。查看两页千字成稿，切换字形和字距方案，与五遍自然书写逐行对照。">
+  <title>个人中文笔迹实验 · 成稿与五遍实写对照</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="brand" href="#manuscript">个人中文笔迹实验</a>
+    <nav aria-label="主导航"><a href="#trial">实写对照</a><a href="#archive">实验图录</a><a href="https://github.com/zhangenzhi233/personal-handwriting">GitHub ↗</a></nav>
+  </div>
+</header>
+<main>
+  <section id="manuscript" class="hero wrap" aria-labelledby="essay-title">
+    <div class="hero-copy">
+      <p class="kicker">千字生成样张</p>
+      <h1 id="essay-title">一张会响的<span class="word">地图</span></h1>
+      <p class="standfirst">同一篇散文，两次不同取景。把个人字样、自然字距和实拍信纸放在一起，看它们写满两页时的样子。</p>
+      <dl class="figures"><div><dt>正文汉字</dt><dd>1000</dd></div><div><dt>自然段</dt><dd>8</dd></div><div><dt>信纸</dt><dd>2 页</dd></div></dl>
+      <div class="actions"><a class="primary" href="assets/manuscript.pdf">查看双页 PDF</a><a href="assets/essay.txt">阅读文字稿 ↗</a></div>
+    </div>
+    <figure class="spread">
+      <a class="spread-link" href="assets/preview.jpg"><img src="assets/preview.jpg" width="1474" height="973" alt="散文《一张会响的地图》的两页生成信纸，保留两次取景各自的纸边、光影和倾斜"></a>
+      <figcaption><span>原尺寸页图</span><a href="assets/page-01.png">第一页 · 499 字 ↗</a><a href="assets/page-02.png">第二页 · 501 字 ↗</a></figcaption>
+    </figure>
+  </section>
+
+  <section id="trial" class="trial-band" aria-labelledby="trial-title">
+    <div class="wrap trial-layout">
+      <div class="trial-intro">
+        <p class="kicker">第十三轮 · 中文留出实验</p>
+        <h2 id="trial-title">同一句，五遍实写</h2>
+        <p>“我看了看时间，朋友还在窗边看书。”先封存预测，用前两遍校准，后三遍独立检验。切换方案，可以看到每次改变了什么。</p>
+        <a href="assets/chinese-holdout.png">打开九行完整对照图 ↗</a>
+      </div>
+      <div class="compare">
+        <div class="switches" role="group" aria-label="选择生成方案">
+          <button type="button" data-method="before" aria-pressed="true">动笔前</button>
+          <button type="button" data-method="forms" aria-pressed="false">只换字形</button>
+          <button type="button" data-method="spacing" aria-pressed="false">只调字距</button>
+          <button type="button" data-method="after" aria-pressed="false">同时校准</button>
+        </div>
+        <div class="strip-label"><strong id="pred-label">动笔前预测</strong><span id="pred-width">521 px</span></div>
+        <canvas id="prediction" width="744" height="76" role="img" aria-label="所选方案的等比例生成行"></canvas>
+        <div class="strip-label">
+          <label><span class="sr-only">选择留出实写</span><select id="held-row"><option value="3">亲笔第三遍</option><option value="4">亲笔第四遍</option><option value="5">亲笔第五遍</option></select></label>
+          <span id="real-width">466 px</span>
+        </div>
+        <canvas id="handwritten" width="744" height="76" role="img" aria-label="所选遍次的等比例亲笔行"></canvas>
+        <p class="metrics" aria-live="polite">留出三遍行宽平均误差 <strong id="width-error">51 px</strong><span> · </span>35 处字距平均误差 <strong id="gap-error">4.00 px</strong></p>
+        <noscript><p><a href="assets/chinese-holdout.png">打开原始对照图，查看全部结果。</a></p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section id="archive" class="wrap archive" aria-labelledby="archive-title">
+    <div class="section-head"><div><p class="kicker">采样与校准</p><h2 id="archive-title">实验图录</h2></div><a href="https://github.com/zhangenzhi233/personal-handwriting/blob/main/docs/process.md">读完整制作记录 ↗</a></div>
+    <div class="cards">
+      <article><a class="plate" href="assets/segmentation.png"><img src="assets/segmentation.png" loading="lazy" alt="小车两个字五次分割时的笔画归属"></a><h3><a href="assets/segmentation.png">“小”的右点属于谁</a></h3><p>右点与“车”的长横挨得很近。把原图局部、两色分割和两个单字并排，就能逐笔核对。</p></article>
+      <article><a class="plate" href="assets/new-characters.png"><img src="assets/new-characters.png" loading="lazy" alt="六个原先只有推写字形的字及五遍真实样本"></a><h3><a href="assets/new-characters.png">第一次写“桥”</a></h3><p>桥、边、方、有、信、号，六字先推写再实测。留出三遍的 18 个字形实例，平均轮廓距离从 3.76 降到 2.31。</p></article>
+      <article><a class="plate" href="assets/expressions.png"><img src="assets/expressions.png" loading="lazy" alt="两道算式的封存预测、校准结果和五遍亲笔"></a><h3><a href="assets/expressions.png">把符号写进算式</a></h3><p>加减乘除进入算式后，要看它们与数字挨得多近。48 处相邻间距的平均误差从 4.19 降到 3.04 像素。</p></article>
+    </div>
+    <div class="more"><span>更多对照</span><a href="assets/early-chinese.png">早期中文</a><a href="assets/operators.png">孤立符号</a><a href="assets/sets.png">带圈序号与集合</a><a href="assets/percent.png">百分数不等式</a><a href="assets/probabilities.png">换序概率式</a><a href="assets/next-line.png">下一轮封存预测</a></div>
+  </section>
+  <section class="notes wrap" aria-labelledby="notes-title">
+    <h2 id="notes-title">这版测到了什么</h2>
+    <div><p>离线资料记录了 335 个不同的亲笔汉字。这篇千字稿另有 176 种字用模型推写。两页顶部纸线在图中分别向右下倾 1.39°、3.27°。</p>
+    <p>字距收紧之后，整行也可能偏短或偏长。换序概率式的组间留白误差从 16.33 降到 6.33 像素，整行宽度误差却从 3.67 升到 14.67。这里的数字对应各自的留出样本。</p>
+    <a href="data/round13.json">中文逐遍测量 JSON ↗</a> · <a href="data/results.json">算式与成稿数据 ↗</a></div>
+  </section>
+</main>
+<footer class="wrap"><span>个人中文笔迹实验 · 第 23 版样张</span><a href="https://github.com/zhangenzhi233/personal-handwriting/blob/main/SKILL.md">查看 Agent Skill ↗</a></footer>
+<script id="trial-data" type="application/json">{"predictions":{"before":{"width_px":521,"width_mae_px":51.0,"gap_mae_px":4.0},"forms":{"width_px":506,"width_mae_px":36.0,"gap_mae_px":4.0},"spacing":{"width_px":488,"width_mae_px":18.0,"gap_mae_px":2.9714285714285715},"after":{"width_px":480,"width_mae_px":10.0,"gap_mae_px":2.8857142857142857}},"observations":[{"repetition":1,"width_px":466},{"repetition":2,"width_px":462},{"repetition":3,"width_px":466},{"repetition":4,"width_px":471},{"repetition":5,"width_px":473}]}</script>
+</body>
+</html>

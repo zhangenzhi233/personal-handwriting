@@ -1,0 +1,10 @@
+# Full rendering with a locally prepared writing profile. The public gallery and verifier need none of these.
+numpy
+opencv-python
+Pillow
+regex
+torch
+torchvision
+einops
+reportlab
+pypdf
