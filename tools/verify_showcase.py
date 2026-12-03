@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 from statistics import mean
+import subprocess
 import sys
 
 
@@ -20,6 +21,19 @@ def read_json(name):
 def check(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def verify_copy_example():
+    snippet = ROOT / "examples" / "copy-source"
+    result = subprocess.run([sys.executable, str(ROOT / "scripts" / "compare_copy.py"),
+                             "--reference", str(snippet / "draft.txt"), "--transcript", str(snippet / "transcript.txt")],
+                            check=True, stdout=subprocess.PIPE)
+    report = json.loads(result.stdout)
+    additions = [d["transcript"] for d in report["differences"] if d["operation"] == "insert"]
+    check(any(s["text"] == "书评" and s["first"] == {"page": 1, "line": 1, "column": 15}
+              and s["last"]["column"] == 16 for s in additions), "副标题的增写位置与示例不符")
+    check(report["summary"]["lines_per_page"] == [2], "书评节选的行数不符")
+    return report["summary"]
 
 
 def verify():
@@ -65,7 +79,7 @@ def verify():
     check(count == essay["body_han"] == sum(p["body_han"] for p in essay["pages"]), "正文汉字数不符")
     check(digests["next-line.png"] == results["pending"]["preview_sha256"], "下轮预测与封存摘要不同")
     return {"verified_assets": len(digests), "body_han": count, "held_rows": len(held),
-            "held_gaps": trial["held_gap_count"], "metrics": metrics,
+            "held_gaps": trial["held_gap_count"], "metrics": metrics, "copy_example": verify_copy_example(),
             "gallery": str(ROOT / "docs" / "index.html"), "preview": str(ASSETS / "preview.jpg"),
             "images": [str(ASSETS / page["file"]) for page in essay["pages"]],
             "pdf": str(ASSETS / "manuscript.pdf")}
@@ -79,12 +93,13 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")
     try:
         results = verify()
-    except (OSError, KeyError, ValueError) as error:
+    except (OSError, KeyError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"校验失败：{error}\n")
     if args.json:
         print(json.dumps(results, ensure_ascii=False, indent=2))
         return
     print(f"通过 {results['verified_assets']} 个样张文件校验，正文 {results['body_han']} 字。")
+    print("书评节选的两行转录已核对，副标题增写的“书评”定位到第 15、16 列。")
     print(f"独立检验用 {results['held_rows']} 遍亲笔、{results['held_gaps']} 处可测间距。")
     print("方案　　　预测行宽　行宽平均绝对误差　字距平均绝对误差（纸面像素）")
     for key, values in results["metrics"].items():

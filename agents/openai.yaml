@@ -1,4 +1,4 @@
 interface:
   display_name: "个人中文笔迹"
-  short_description: "用本机个人笔迹和实拍信纸生成短句、算式与可打印的多页长文"
+  short_description: "用个人笔迹生成信纸和算式，按页核对誊抄底稿与手写照片"
   default_prompt: "用 $personal-handwriting 把我给的正文按我的笔迹排在蓝线信纸上。"

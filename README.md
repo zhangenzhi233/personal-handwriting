@@ -28,6 +28,7 @@
 | 当时遇到的问题 | 怎样处理 | 看实物 |
 | --- | --- | --- |
 | “小”的右点容易切给“车” | 回到五遍原图局部，逐笔核对分割归属，同时保留“车”向左伸出的长横 | [原图局部、分割和单字](docs/assets/segmentation.png) |
+| 三页书评里，哪些字是抄写时改的，哪些是后来转录读错的？ | 用课程誊抄底稿逐行定位，再回看照片。订正了三处旧转录，保留了副标题末尾手写的“书评” | [底稿与纸面局部](docs/assets/copy-source.png) · [复核方法与可运行示例](references/copy-source.md) |
 | 新字能不能带出个人笔迹 | 先用 SDT 推写“桥、边、方、有、信、号”，收到五遍原稿后对照并校准 | [六字逐列对照](docs/assets/new-characters.png) |
 | 单写符号与写进算式时大小、留白不同 | 从孤立符号进入两道连续算式，再比较集合式、百分号和换序概率式 | [孤立符号](docs/assets/operators.png) · [两道算式](docs/assets/expressions.png) · [集合式](docs/assets/sets.png) · [百分数](docs/assets/percent.png) · [概率式](docs/assets/probabilities.png) |
 | 两页信纸曾有相同的背景 | 用同款信纸的 10 次实拍测量蓝线、透视和光照。成稿两页分别取自不同拍摄视角，顶部纸线向右下倾 1.39°、3.27° | [双页成稿](docs/assets/preview.jpg) · [取景测量摘要](docs/data/results.json) |
@@ -41,6 +42,12 @@
 
 ~~~shell
 python tools/verify_showcase.py
+~~~
+
+**核对已有誊抄稿**也只需 Python 标准库。以下命令比对书评的两行节选，返回每处差异在底稿和纸面转录里的位置。换成自己的两个 UTF-8 文件即可使用。
+
+~~~shell
+python scripts/compare_copy.py --reference examples/copy-source/draft.txt --transcript examples/copy-source/transcript.txt --output comparison.json
 ~~~
 
 **生成新原文**需要在本机接入与第 23 版兼容的个人笔迹资料。渲染流程会调用个人字样、上下文间距、SDT 和已标定的信纸取景。完整个人字库与手稿原照由书写者本地保存。公开仓库提供代码、测量值、对照图与生成成稿。[运行环境与数据目录](references/runtime.md)
